@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Agent Skills on atproto · atprotocol.ai</title
+  ><link rel="stylesheet" href="style.css" /><link rel="icon" href="mark.svg" />
+  <header class="guidehead">
+    <nav>
+      <a class="brand" href="index.html"
+        ><img src="mark.svg" width="36" alt="" />atprotocol.ai</a
+      ><a href="index.html#docs">← Docs</a>
+    </nav>
+  </header>
+  <main class="guide">
+    <div class="label">Published · December 31, 2026</div>
+    <h1>Agent Skills on atproto</h1>
+    <p>
+      Say you’ve taught an agent how to turn a CSV export into a usage report.
+      How do you share that skill with someone who uses a different app?
+    </p>
+    <p>
+      The <code>ai.atprotocol.skill</code> lexicon lets you publish a skill from
+      your own atproto account. Another app can use the skill’s address to find
+      the instructions and supporting files.
+    </p>
+    <p>
+      <a
+        href="https://lexicon.garden/lexicon/did:plc:xm4ixd3lx5ektrnpeubmze74/ai.atprotocol.skill"
+        >View on Lexicon Garden</a
+      >
+      · <a href="ai.atprotocol.skill.json">Schema JSON</a>
+    </p>
+    <p>
+      <a href="#record">Example record</a> · <a href="#fields">Fields</a> ·
+      <a href="#publish">Publishing</a> · <a href="#install">Installation</a> ·
+      <a href="#updates">Updates</a>
+    </p>
+    <h2 id="record">One skill, one record</h2>
+    <p>
+      An <a href="https://agentskills.io/specification">Agent Skill</a> is a
+      folder with a <code>SKILL.md</code> file and any scripts, references, or
+      assets it needs. In this example, the author’s personal data server (PDS)
+      stores two files as blobs. The record lists their paths and points to each
+      blob.
+    </p>
+    <p>
+      The skill name doubles as its record key. Replace
+      <code>&lt;did&gt;</code> with the author’s decentralized identifier to
+      form the address.
+    </p>
+    <pre>at://&lt;did&gt;/ai.atprotocol.skill/usage-report</pre>
+    <details>
+      <summary>View the example JSON</summary>
+      <pre tabindex="0">
+{
+  &quot;$type&quot;: &quot;ai.atprotocol.skill&quot;,
+  &quot;name&quot;: &quot;usage-report&quot;,
+  &quot;title&quot;: &quot;Usage Report&quot;,
+  &quot;description&quot;: &quot;Summarizes product usage from a CSV export. Use when someone asks for a usage report.&quot;,
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;resources&quot;: {
+    &quot;$type&quot;: &quot;ai.atprotocol.skill#files&quot;,
+    &quot;files&quot;: [
+      {
+        &quot;path&quot;: &quot;SKILL.md&quot;,
+        &quot;contentType&quot;: &quot;text/markdown&quot;,
+        &quot;src&quot;: {
+          &quot;$type&quot;: &quot;blob&quot;,
+          &quot;ref&quot;: { &quot;$link&quot;: &quot;bafkreifbhjkn5fzwsernqlptvivn5pqsaqzdu2yndekczdfuhnhnxcodyi&quot; },
+          &quot;mimeType&quot;: &quot;text/markdown&quot;,
+          &quot;size&quot;: 221
+        }
+      },
+      {
+        &quot;path&quot;: &quot;scripts/summarize.sh&quot;,
+        &quot;contentType&quot;: &quot;application/x-sh&quot;,
+        &quot;src&quot;: {
+          &quot;$type&quot;: &quot;blob&quot;,
+          &quot;ref&quot;: { &quot;$link&quot;: &quot;bafkreifhw3toznqsfavnihjjdhnz6eleqmt2zfzwudquxwdzhrpgdgnbuq&quot; },
+          &quot;mimeType&quot;: &quot;application/x-sh&quot;,
+          &quot;size&quot;: 21
+        }
+      }
+    ]
+  },
+  &quot;createdAt&quot;: &quot;2026-12-31T21:58:05.440Z&quot;
+}</pre
+      >
+    </details>
+    <h2 id="fields">Record fields</h2>
+    <table>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Required</th>
+        <th>What goes in it</th>
+      </tr>
+      <tr>
+        <td><code>name</code></td>
+        <td>string, 1 to 64 bytes</td>
+        <td>Yes</td>
+        <td>
+          The skill’s name. Must match the record key and the
+          <code>name</code> in <code>SKILL.md</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><code>description</code></td>
+        <td>string, 1–10,240 bytes, up to 1,024 graphemes</td>
+        <td>Yes</td>
+        <td>
+          What the skill does and when to use it. Copy it from
+          <code>SKILL.md</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><code>resources</code></td>
+        <td>open union</td>
+        <td>Yes</td>
+        <td>The skill’s files. Today the only type is <code>#files</code>.</td>
+      </tr>
+      <tr>
+        <td><code>createdAt</code></td>
+        <td>datetime</td>
+        <td>Yes</td>
+        <td>When the skill was first published.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td>string, up to 1,000 bytes and 100 graphemes</td>
+        <td>No</td>
+        <td>A display name for people, such as “Usage Report”.</td>
+      </tr>
+      <tr>
+        <td><code>facets</code></td>
+        <td>array of <code>app.bsky.richtext.facet</code></td>
+        <td>No</td>
+        <td>Tags, mentions and links in the description.</td>
+      </tr>
+      <tr>
+        <td><code>license</code></td>
+        <td>string, up to 256 bytes</td>
+        <td>No</td>
+        <td>An SPDX identifier, such as <code>MIT</code>.</td>
+      </tr>
+      <tr>
+        <td><code>updatedAt</code></td>
+        <td>datetime</td>
+        <td>No</td>
+        <td>When the skill was last changed.</td>
+      </tr>
+    </table>
+    <h3>File entries</h3>
+    <p>
+      The <code>ai.atprotocol.skill#files</code> resource contains a required
+      <code>files</code> array with at least one item. Each entry describes one
+      file.
+    </p>
+    <table>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Required</th>
+        <th>What goes in it</th>
+      </tr>
+      <tr>
+        <td><code>path</code></td>
+        <td>string, 1–512 bytes</td>
+        <td>Yes</td>
+        <td>
+          Path from the skill’s root, such as <code>scripts/run.sh</code>. No
+          leading slash and no <code>..</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><code>src</code></td>
+        <td>blob, any type</td>
+        <td>Yes</td>
+        <td>The file’s contents.</td>
+      </tr>
+      <tr>
+        <td><code>contentType</code></td>
+        <td>string, up to 128 bytes</td>
+        <td>No</td>
+        <td>The file’s MIME type, such as <code>text/markdown</code>.</td>
+      </tr>
+    </table>
+    <h2 id="publish">Publish a skill</h2>
+    <p>
+      Use lowercase letters, numbers and single hyphens between words. Match the
+      record key to the name in <code>SKILL.md</code> and copy its description.
+    </p>
+    <p>
+      <strong>Published files are public.</strong> Review the folder, including
+      hidden files, and remove secrets and private material. Upload each
+      intended file as a blob, then write one record with
+      <code>com.atproto.repo.putRecord</code>.
+    </p>
+    <h2 id="install">Read and install a skill</h2>
+    <p>
+      Resolve the author’s DID to find their PDS. Use
+      <code>com.atproto.repo.getRecord</code> with the DID, collection and
+      record key. To browse the author’s skills, use
+      <code>com.atproto.repo.listRecords</code> with the same collection.
+    </p>
+    <p>
+      Check the record before downloading the files. Fetch raw bytes with
+      <code>com.atproto.sync.getBlob</code>, enforce a size limit as bytes
+      arrive, and verify each file’s size and content identifier (CID) before
+      writing anything.
+    </p>
+    <table>
+      <tr>
+        <th>Check</th>
+        <th>Why</th>
+      </tr>
+      <tr>
+        <td><code>resources.$type</code> is one you support</td>
+        <td>
+          The union is open, so records may use types added later. Skip the ones
+          you don’t know.
+        </td>
+      </tr>
+      <tr>
+        <td>One file has the path <code>SKILL.md</code></td>
+        <td>The lexicon can’t require a specific path.</td>
+      </tr>
+      <tr>
+        <td>Paths are unique, ignoring case</td>
+        <td>Two files at one path would overwrite each other.</td>
+      </tr>
+      <tr>
+        <td>Paths stay inside the skill’s folder</td>
+        <td>
+          A path such as <code>../../file</code> could write anywhere on the
+          computer.
+        </td>
+      </tr>
+      <tr>
+        <td><code>name</code> matches the record key</td>
+        <td>The lexicon describes this rule but can’t enforce it.</td>
+      </tr>
+      <tr>
+        <td>Total size is under your limit</td>
+        <td>The lexicon sets no maximum, and PDS upload limits differ.</td>
+      </tr>
+      <tr>
+        <td>Each file matches its CID</td>
+        <td>This confirms you received the file the author published.</td>
+      </tr>
+    </table>
+    <p>
+      Show the author, instructions and scripts to the person installing the
+      skill. A matching CID confirms that the bytes match the record. The person
+      still needs to decide whether to trust what the skill asks their agent to
+      do.
+    </p>
+    <h2 id="updates">Review updates</h2>
+    <p>
+      Publishing under the same name keeps the address. Preserve
+      <code>createdAt</code> and set <code>updatedAt</code>. Save the installed
+      record’s CID so you can detect changes and ask before applying them.
+      Renaming a skill creates a separate record.
+    </p>
+    <p>
+      The lexicon has no version field. Authors can include a version in the
+      <code>metadata</code> section of <code>SKILL.md</code>.
+    </p>
+    <p>
+      Adapted from Brittany Ellich’s guide. See the AT Protocol specifications
+      for <a href="https://atproto.com/specs/blob">blobs</a>,
+      <a href="https://atproto.com/specs/lexicon">lexicons</a> and
+      <a href="https://atproto.com/specs/record-key">record keys</a>.
+    </p>
+    <a href="index.html#lexicons">← All lexicons</a>
+  </main>
+</html>

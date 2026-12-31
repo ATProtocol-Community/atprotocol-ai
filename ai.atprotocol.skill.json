@@ -1,0 +1,117 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "file": {
+      "description": "One file in the skill.",
+      "properties": {
+        "contentType": {
+          "description": "The file's MIME type, such as text/markdown.",
+          "maxLength": 128,
+          "type": "string"
+        },
+        "path": {
+          "description": "Path relative to the skill's root, such as SKILL.md or scripts/run.sh. No leading slash and no '..' segments.",
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        "src": {
+          "accept": [
+            "*/*"
+          ],
+          "description": "The file's contents. Servers limit upload size, and apps should set their own limit when downloading.",
+          "type": "blob"
+        }
+      },
+      "required": [
+        "path",
+        "src"
+      ],
+      "type": "object"
+    },
+    "files": {
+      "description": "A skill's files as a list. Must include one file whose path is SKILL.md, and paths must be unique.",
+      "properties": {
+        "files": {
+          "items": {
+            "ref": "#file",
+            "type": "ref"
+          },
+          "minLength": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "files"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "An Agent Skill (agentskills.io) published as a bundle of files. The record key is the skill's name.",
+      "key": "any",
+      "record": {
+        "properties": {
+          "createdAt": {
+            "description": "When the skill was first published.",
+            "format": "datetime",
+            "type": "string"
+          },
+          "description": {
+            "description": "What the skill does and when to use it.",
+            "maxGraphemes": 1024,
+            "maxLength": 10240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "facets": {
+            "description": "Tags, mentions and links in the description.",
+            "items": {
+              "ref": "app.bsky.richtext.facet",
+              "type": "ref"
+            },
+            "type": "array"
+          },
+          "license": {
+            "description": "SPDX license identifier, such as MIT.",
+            "maxLength": 256,
+            "type": "string"
+          },
+          "name": {
+            "description": "The skill's name, matching both the record key and 'name' in SKILL.md. Lowercase letters, numbers and hyphens.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "resources": {
+            "description": "The skill's files. Apps should skip resource types they don't recognize.",
+            "refs": [
+              "#files"
+            ],
+            "type": "union"
+          },
+          "title": {
+            "description": "Human-readable display name.",
+            "maxGraphemes": 100,
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "When the skill was last changed.",
+            "format": "datetime",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "resources",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "ai.atprotocol.skill",
+  "lexicon": 1
+}
