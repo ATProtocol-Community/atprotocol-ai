@@ -1,0 +1,91 @@
+name: Publish the site
+run-name: Publish ${{ inputs.commit }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full commit SHA to publish. To go back a version, use the last good one.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  COMMIT: ${{ inputs.commit }}
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  check:
+    name: Check the commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Approval and environment secrets don't work in this repository while it's private.
+      - name: Require a public repository and the main branch
+        env:
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          if [ "$PRIVATE" != "false" ]; then echo "::error::The repository must be public."; exit 1; fi
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "::error::Run this from main."; exit 1; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use the site files from the chosen commit
+        run: scripts/use-commit.sh "$COMMIT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Check the site in a local copy of Cloudflare's server
+        run: |
+          npm run preview > preview.log 2>&1 &
+          curl -s -o /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4390/ || { cat preview.log; exit 1; }
+          npm run check -- http://127.0.0.1:4390
+
+  publish:
+    name: Publish
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://atprotocol.ai
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use the site files from the chosen commit
+        run: scripts/use-commit.sh "$COMMIT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Publish to Cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::The Cloudflare secrets aren't set."; exit 1; fi
+          npx --no-install wrangler deploy
+      - name: Check the live site
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if npm run check -- https://atprotocol.ai; then exit 0; fi
+            if [ "$attempt" -lt 6 ]; then sleep 20; fi
+          done
+          echo "::error::The new version is live but failed its checks. To go back, run this again with the last good commit."
+          exit 1

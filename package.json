@@ -1,0 +1,16 @@
+{
+  "name": "atprotocol-ai",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "preview": "wrangler dev --ip 127.0.0.1 --port 4390",
+    "check": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
