@@ -2,7 +2,7 @@
 
 > An open Atmosphere community exploring AI on AT Protocol: agents, memory and relationships that move with people across the apps they use.
 
-Anyone can join, including people who have never written code. The group chats on Colibri. People sign in with a Bluesky or other Atmosphere account. Only members can read the chat, but anyone can become a member.
+Anyone can join, including people who have never written code. The group chats on Colibri. People sign in with a Bluesky or other Atmosphere account. Only members can read the chat, but anyone can become a member. Treat it like a public room, and don’t share anything private.
 
 ## Docs
 

@@ -11,3 +11,7 @@ python3 -m http.server 8000
 Then open http://localhost:8000.
 
 `skills.md` is a plain-text copy of the guide in `skills.html`. When you change one, change the other.
+
+## License
+
+[MIT](LICENSE)

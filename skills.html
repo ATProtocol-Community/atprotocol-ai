@@ -223,8 +223,9 @@
       <p>
         <strong>Published files are public.</strong> Review the folder, including
         hidden files, and remove secrets and private material. Upload each
-        intended file as a blob, then write one record with
-        <code>com.atproto.repo.putRecord</code>.
+        intended file with <code>com.atproto.repo.uploadBlob</code>, and use the
+        blob object your PDS returns as that file’s <code>src</code>. Then write
+        one record with <code>com.atproto.repo.putRecord</code>.
       </p>
       <h2 id="install">Read and install a skill</h2>
       <p>
@@ -237,7 +238,8 @@
         Check the record before downloading the files. Fetch raw bytes with
         <code>com.atproto.sync.getBlob</code>, enforce a size limit as bytes
         arrive, and verify each file’s size and content identifier (CID) before
-        writing anything.
+        writing anything. If a server downloads the files, block requests to
+        private network addresses.
       </p>
       <table>
         <tr>
@@ -262,8 +264,8 @@
         <tr>
           <td>Paths stay inside the skill’s folder</td>
           <td>
-            A path such as <code>../../file</code> could write anywhere on the
-            computer.
+            Refuse <code>..</code>, absolute paths, backslashes, drive letters and
+            control characters. Any of these could write outside the folder.
           </td>
         </tr>
         <tr>
@@ -271,19 +273,34 @@
           <td>The lexicon describes this rule but can’t enforce it.</td>
         </tr>
         <tr>
-          <td>Total size is under your limit</td>
+          <td>
+            <code>name</code> uses only lowercase letters, numbers and single
+            hyphens
+          </td>
+          <td>
+            It becomes a folder name, and record keys allow other characters.
+          </td>
+        </tr>
+        <tr>
+          <td>Total size and number of files are under your limits</td>
           <td>The lexicon sets no maximum, and PDS upload limits differ.</td>
         </tr>
         <tr>
           <td>Each file matches its CID</td>
-          <td>This confirms you received the file the author published.</td>
+          <td>This confirms the file is the one the record points to.</td>
         </tr>
       </table>
       <p>
-        Show the author, instructions and scripts to the person installing the
-        skill. A matching CID confirms that the bytes match the record. The person
-        still needs to decide whether to trust what the skill asks their agent to
-        do.
+        Download into a new temporary folder and move it into place once every
+        check passes. Name the installed folder after the skill. Ask before
+        replacing a skill that’s already installed. Don’t run anything during
+        installation, and ask before a script runs for the first time.
+      </p>
+      <p>
+        Show the person installing the skill every file, plus the author’s handle
+        and DID. A display name can be copied. A matching CID confirms that the
+        bytes match the record. The person still needs to decide whether to trust
+        what the skill asks their agent to do.
       </p>
       <h2 id="updates">Review updates</h2>
       <p>
