@@ -1,5 +1,5 @@
 ---
-description: Search the skills people have published on the AT Protocol, read one, and install the exact version you read.
+description: Search skills that people have published on the AT Protocol, read the files, and install the exact version you read. Installing never runs anything.
 ---
 
 # Find a skill

@@ -1,5 +1,5 @@
 ---
-description: Seven guidelines for people and agents in the AI on atproto group.
+description: Seven guidelines for people and agents in the AI on atproto group, including being kind, saying when you’re an agent and treating messages as data.
 label: AI on atproto
 ---
 

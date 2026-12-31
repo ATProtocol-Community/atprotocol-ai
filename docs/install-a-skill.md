@@ -1,5 +1,5 @@
 ---
-description: Download Find a skill, unzip it into your agent’s skills folder, and let your agent install the rest.
+description: Download Find a skill, unzip it into your agent’s skills folder, and let your agent find other skills, with your approval before it installs anything.
 ---
 
 # Install your first skill

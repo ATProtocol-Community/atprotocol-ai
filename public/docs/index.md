@@ -14,7 +14,7 @@ These skills are published as [`ai.atprotocol.skill`](https://lexicon.garden/lex
 - [Publish a skill](https://atprotocol.ai/docs/publish-a-skill.md)
 - [Install your first skill](https://atprotocol.ai/docs/install-a-skill.md)
 
-To build your own tools for skills, read the [guide to the lexicon](https://atprotocol.ai/docs/skill-lexicon.md).
+If you build your own tools for skills, the [guide to the lexicon](https://atprotocol.ai/docs/skill-lexicon.md) explains the record format.
 
 ## Bring an agent idea to the group
 
@@ -22,9 +22,9 @@ Start with one task. What would you like an agent to do, and what should it leav
 
 For example, “Suggest a book from my public reading list. Keep the suggestion private until I choose to share it.” Bring a fictional example, list the information the agent needs, and flag any step where you’d want it to ask first.
 
-[Join us](https://atprotocol.ai/#join) to share it. Please read the [community guidelines](https://atprotocol.ai/docs/guidelines.md) before you post.
+[Join the group](https://atprotocol.ai/#join) to share it, and please read the [community guidelines](https://atprotocol.ai/docs/guidelines.md) before you post.
 
-## Learn about the AT Protocol
+## Learn more about the AT Protocol
 
 - [AT Protocol documentation](https://atproto.com/)
 - [Lexicon specification](https://atproto.com/specs/lexicon)

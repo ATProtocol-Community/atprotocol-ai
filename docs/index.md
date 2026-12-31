@@ -1,5 +1,5 @@
 ---
-description: Guides to AI on the AT Protocol: finding and publishing Agent Skills, the ai.atprotocol.skill lexicon, and how the group works.
+description: An introduction to AI on the AT Protocol, with guides to finding, installing and publishing skills, and how to bring an agent idea to the group.
 ---
 
 # Docs
@@ -18,7 +18,7 @@ These skills are published as [`ai.atprotocol.skill`](https://lexicon.garden/lex
 - [Publish a skill](/docs/publish-a-skill)
 - [Install your first skill](/docs/install-a-skill)
 
-To build your own tools for skills, read the [guide to the lexicon](/docs/skill-lexicon).
+If you build your own tools for skills, the [guide to the lexicon](/docs/skill-lexicon) explains the record format.
 
 ## Bring an agent idea to the group
 
@@ -26,9 +26,9 @@ Start with one task. What would you like an agent to do, and what should it leav
 
 For example, “Suggest a book from my public reading list. Keep the suggestion private until I choose to share it.” Bring a fictional example, list the information the agent needs, and flag any step where you’d want it to ask first.
 
-[Join us](/#join) to share it. Please read the [community guidelines](/docs/guidelines) before you post.
+[Join the group](/#join) to share it, and please read the [community guidelines](/docs/guidelines) before you post.
 
-## Learn about the AT Protocol
+## Learn more about the AT Protocol
 
 - [AT Protocol documentation](https://atproto.com/)
 - [Lexicon specification](https://atproto.com/specs/lexicon)

@@ -1,5 +1,5 @@
 ---
-description: Publish a skill on the AT Protocol from your own account or a group you help run.
+description: Publish a skill from your own atproto account or a group you help run. Your agent shows you what will be public, and you approve it in your browser.
 ---
 
 # Publish a skill

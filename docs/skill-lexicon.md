@@ -1,5 +1,5 @@
 ---
-description: How to publish an Agent Skill from your own atproto account with the ai.atprotocol.skill lexicon, and how to install one safely.
+description: For builders: how the ai.atprotocol.skill lexicon lets you publish an Agent Skill from your own atproto account, and what to check before installing one.
 label: Published · December 31, 2026
 ---
 
