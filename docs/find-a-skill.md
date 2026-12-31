@@ -6,7 +6,7 @@ description: Search skills that people have published on the AT Protocol, read t
 
 Search the skills people have published on the AT Protocol, read one, and install the exact version you read. Installing never runs anything.
 
-- **Try asking your agent:** “Is there a published skill for creating a lexicon?”
+- **Try asking your agent:** “Is there a published skill for publishing skills?”
 - **Needs:** Python 3.9 or newer
 - **Published by:** brittanyellich.com
 - **License:** MIT

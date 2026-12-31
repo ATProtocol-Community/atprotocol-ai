@@ -8,6 +8,6 @@
       "install-a-skill": "Install your first skill"
     }
   },
-  { "title": "Lexicons", "pages": { "skill-lexicon": "ai.atprotocol.skill" } },
-  { "title": "Community", "pages": { "guidelines": "Group guidelines" } }
+  { "title": "Lexicons", "pages": { "skill-lexicon": "Skill lexicon" } },
+  { "title": "Community", "pages": { "guidelines": "Community guidelines" } }
 ]
