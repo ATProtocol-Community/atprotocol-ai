@@ -79,25 +79,28 @@ The `ai.atprotocol.skill#files` resource contains a required `files` array with 
 
 Use lowercase letters, numbers and single hyphens between words. Match the record key to the name in `SKILL.md` and copy its description.
 
-**Published files are public.** Review the folder, including hidden files, and remove secrets and private material. Upload each intended file as a blob, then write one record with `com.atproto.repo.putRecord`.
+**Published files are public.** Review the folder, including hidden files, and remove secrets and private material. Upload each intended file with `com.atproto.repo.uploadBlob`, and use the blob object your PDS returns as that file’s `src`. Then write one record with `com.atproto.repo.putRecord`.
 
 ## Read and install a skill
 
 Resolve the author’s DID to find their PDS. Use `com.atproto.repo.getRecord` with the DID, collection and record key. To browse the author’s skills, use `com.atproto.repo.listRecords` with the same collection.
 
-Check the record before downloading the files. Fetch raw bytes with `com.atproto.sync.getBlob`, enforce a size limit as bytes arrive, and verify each file’s size and content identifier (CID) before writing anything.
+Check the record before downloading the files. Fetch raw bytes with `com.atproto.sync.getBlob`, enforce a size limit as bytes arrive, and verify each file’s size and content identifier (CID) before writing anything. If a server downloads the files, block requests to private network addresses.
 
 | Check | Why |
 | --- | --- |
 | `resources.$type` is one you support | The union is open, so records may use types added later. Skip the ones you don’t know. |
 | One file has the path `SKILL.md` | The lexicon can’t require a specific path. |
 | Paths are unique, ignoring case | Two files at one path would overwrite each other. |
-| Paths stay inside the skill’s folder | A path such as `../../file` could write anywhere on the computer. |
+| Paths stay inside the skill’s folder | Refuse `..`, absolute paths, backslashes, drive letters and control characters. Any of these could write outside the folder. |
 | `name` matches the record key | The lexicon describes this rule but can’t enforce it. |
-| Total size is under your limit | The lexicon sets no maximum, and PDS upload limits differ. |
-| Each file matches its CID | This confirms you received the file the author published. |
+| `name` uses only lowercase letters, numbers and single hyphens | It becomes a folder name, and record keys allow other characters. |
+| Total size and number of files are under your limits | The lexicon sets no maximum, and PDS upload limits differ. |
+| Each file matches its CID | This confirms the file is the one the record points to. |
 
-Show the author, instructions and scripts to the person installing the skill. A matching CID confirms that the bytes match the record. The person still needs to decide whether to trust what the skill asks their agent to do.
+Download into a new temporary folder and move it into place once every check passes. Name the installed folder after the skill. Ask before replacing a skill that’s already installed. Don’t run anything during installation, and ask before a script runs for the first time.
+
+Show the person installing the skill every file, plus the author’s handle and DID. A display name can be copied. A matching CID confirms that the bytes match the record. The person still needs to decide whether to trust what the skill asks their agent to do.
 
 ## Review updates
 
