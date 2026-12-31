@@ -11,7 +11,7 @@ body {
 }
 header {
   background:
-    url(clouds.svg) center bottom/100% auto no-repeat,
+    url(clouds.svg) center bottom -1px/100% auto no-repeat,
     linear-gradient(#91ccff, #cbeaff);
   overflow: hidden;
 }
@@ -27,7 +27,7 @@ footer,
 .brand,
 .button,
 summary,
-section a {
+section a:not(.button, .more, p a) {
   display: flex;
   align-items: center;
 }
@@ -46,6 +46,9 @@ a:hover,
 summary:hover {
   color: #164ec1;
 }
+header a:hover {
+  color: #1246ad;
+}
 .brand {
   gap: 10px;
   margin-right: auto;
@@ -62,6 +65,32 @@ summary:hover {
   border-radius: 10px;
   font-weight: bold;
   font-size: 16px;
+}
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  background: #101f47;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.skip:hover {
+  color: white;
+}
+:focus-visible {
+  outline: 3px solid #101f47;
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+i {
+  font-style: normal;
 }
 .button:hover {
   background: #234dad;
@@ -114,6 +143,13 @@ p {
   max-width: min(48%, 510px);
   margin-bottom: 32px;
 }
+section p a {
+  color: #164ec1;
+  text-decoration: underline;
+}
+.guide li {
+  margin-bottom: 14px;
+}
 .more {
   font-weight: 600;
   margin-left: 26px;
@@ -138,7 +174,7 @@ h2 {
   font-size: clamp(36px, 4vw, 54px);
 }
 summary,
-section a:not(.button) {
+section a:not(.button, .more, p a) {
   cursor: pointer;
   font-size: 21px;
   font-weight: 600;
@@ -150,12 +186,12 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary:after {
-  content: "+";
+  content: "+" / "";
   font: 26px Arial;
   margin-left: auto;
 }
 details[open] summary:after {
-  content: "−";
+  content: "−" / "";
 }
 section a span {
   margin-left: auto;
@@ -215,7 +251,7 @@ section > p {
     margin-bottom: 18px;
   }
   summary,
-  section a:not(.button) {
+  section a:not(.button, .more, p a) {
     font-size: 18px;
   }
   .button,
