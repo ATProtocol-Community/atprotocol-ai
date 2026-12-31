@@ -4,6 +4,12 @@
 
 Anyone can join, including people who have never written code. The group chats on Colibri. People sign in with a Bluesky or other Atmosphere account. Only members can read the chat, but anyone can become a member. Treat it like a public room, and don’t share anything private.
 
+## Skills
+
+- [Find a skill and publish a skill](https://atprotocol.ai/get-skills.md): what each skill does, what it needs, and how to install it
+- [find-a-skill.skill](https://atprotocol.ai/find-a-skill.skill): a zip file that unzips into a `find-a-skill` folder
+- [publish-a-skill.skill](https://atprotocol.ai/publish-a-skill.skill): a zip file that unzips into a `publish-a-skill` folder
+
 ## Docs
 
 - [Agent Skills on atproto](https://atprotocol.ai/skills.md): publish an Agent Skill as an `ai.atprotocol.skill` record, and install one safely

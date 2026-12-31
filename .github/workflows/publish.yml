@@ -53,6 +53,9 @@ jobs:
           npm run preview > preview.log 2>&1 &
           curl -s -o /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4390/ || { cat preview.log; exit 1; }
           npm run check -- http://127.0.0.1:4390
+      # A warning only, so an earlier version can still be published after a skill is updated.
+      - name: Compare the skill downloads with their published records
+        run: npm run check-skills || echo "::warning::A skill download doesn't match its published record, or couldn't be checked. Read this step's log before approving."
 
   publish:
     name: Publish

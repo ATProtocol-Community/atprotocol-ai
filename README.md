@@ -12,6 +12,24 @@ Then open http://localhost:8000.
 
 `public/skills.md` is a plain-text copy of the guide in `public/skills.html`. When you change one, change the other.
 
+`public/get-skills.md` is the same for `public/get-skills.html`.
+
+## Skill downloads
+
+Each `public/*.skill` file is a zip of the skill's published `ai.atprotocol.skill` record. To check that they match, with Node 22.19 or later and `unzip`:
+
+```sh
+npm run check-skills
+```
+
+When someone updates a skill, update both together:
+
+1. Publish the new version of the record.
+2. Zip that same folder, so it unzips to a folder with the skill's name. For example, `zip -r -X find-a-skill.skill find-a-skill`. Leave out hidden files and `node_modules`.
+3. Replace the file in `public/`, run the check, and open a pull request.
+
+Between those steps the site offers the older version. The publish workflow shows a warning when a download doesn't match, but doesn't stop, so you can still go back to an earlier version of the site.
+
 ## Publishing
 
 Merging doesn't publish anything. To publish:
