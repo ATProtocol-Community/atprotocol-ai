@@ -2,17 +2,27 @@
 
 The website for AI on atproto, an open community exploring AI on the AT Protocol.
 
-It's plain HTML and CSS, with no build step. Everything in `public/` gets published. To preview it, run:
+Everything in `public/` gets published. It's plain HTML and CSS with no scripts. To preview it, with Node 22.19 or later:
 
 ```sh
-python3 -m http.server 8000 --directory public
+npm ci --ignore-scripts
+npm run preview
 ```
 
-Then open http://localhost:8000.
+Then open http://127.0.0.1:4390.
 
-`public/skills.md` is a plain-text copy of the guide in `public/skills.html`. When you change one, change the other.
+## Docs
 
-`public/get-skills.md` is the same for `public/get-skills.html`.
+The docs pages come from the Markdown files in `docs/`. Don't edit these by hand, because the build writes them: `public/docs/`, `public/llms.txt`, `public/llms-full.txt` and `public/sitemap.xml`.
+
+1. Edit a page in `docs/`. To add one, also give it a place in `docs/nav.json`, which makes the menu.
+2. Run `npm run build`.
+3. Run `npm run check-pages`. It checks that the built files are up to date, every link on the site works, and each Markdown copy matches its page.
+4. Open a pull request with both the Markdown and the built files.
+
+The build handles only the Markdown these pages use, and stops with an error at anything else. `docs/llms.txt` has the parts of `llms.txt` that aren't page descriptions.
+
+To check links to other sites too, run `node scripts/check-pages.mjs --external`.
 
 ## Skill downloads
 
@@ -48,14 +58,7 @@ The workflow only runs while this repository is public. It needs a `production` 
 
 When the token expires, make a new one with the same access, replace the secret, and delete the old token.
 
-To run the same checks locally, use Node 22.19 or later:
-
-```sh
-npm ci --ignore-scripts
-npm run preview
-```
-
-Then, in another terminal:
+To run the same checks locally, start `npm run preview`. Then, in another terminal:
 
 ```sh
 npm run check -- http://127.0.0.1:4390

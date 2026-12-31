@@ -53,18 +53,18 @@ if (!downloads.length) {
   process.exit(0);
 }
 
-const text = await readFile(join(folder, "get-skills.md"), "utf8");
-const page = await readFile(join(folder, "get-skills.html"), "utf8");
+const text = await readFile(join(folder, "llms.txt"), "utf8");
 const records = [...text.matchAll(new RegExp(`\`at://(did:plc:[a-z2-7]{24})/${collection}/([a-z0-9-]+)\``, "g"))];
 check(
   records.map(([, , name]) => `${name}.skill`).sort().join() === downloads.join(),
-  "get-skills.md lists every download once",
+  "llms.txt lists every download's record once",
 );
 
 for (const [address, did, name] of records) {
   const uri = address.slice(1, -1);
   try {
-    check(page.includes(`>${uri}<`) && page.includes(`href="${name}.skill"`), `${name} is on the page`);
+    const page = await readFile(join(folder, `docs/${name}.html`), "utf8");
+    check(page.includes(`>${uri}<`) && page.includes(`href="/${name}.skill"`), `${name} is on its docs page`);
     const { service } = await getJson(`https://plc.directory/${did}`);
     const server = service.find(({ id }) => id.endsWith("#atproto_pds")).serviceEndpoint;
     const query = new URLSearchParams({ repo: did, collection, rkey: name });

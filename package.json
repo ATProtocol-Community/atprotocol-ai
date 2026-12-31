@@ -7,8 +7,10 @@
     "node": ">=22.19.0"
   },
   "scripts": {
+    "build": "node scripts/build.mjs",
     "preview": "wrangler dev --ip 127.0.0.1 --port 4390",
     "check": "node scripts/check-site.mjs",
+    "check-pages": "node scripts/build.mjs --check && node scripts/check-pages.mjs",
     "check-skills": "node scripts/check-skills.mjs"
   },
   "devDependencies": {
