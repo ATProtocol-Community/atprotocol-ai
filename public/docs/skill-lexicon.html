@@ -167,11 +167,12 @@
 <tr><td><code>name</code> matches the record key</td><td>The lexicon describes this rule but can’t enforce it.</td></tr>
 <tr><td><code>name</code> uses only lowercase letters, numbers and single hyphens</td><td>It becomes a folder name, and record keys allow other characters.</td></tr>
 <tr><td>Total size and number of files are under your limits</td><td>The lexicon sets no maximum, and PDS upload limits differ.</td></tr>
+<tr><td>The record matches its CID, worked out from the record’s contents</td><td>The CID a server reports doesn’t prove the record is unchanged.</td></tr>
 <tr><td>Each file matches its CID</td><td>This confirms the file is the one the record points to.</td></tr>
 </tbody>
 </table>
 <p>Download into a new temporary folder and move it into place once every check passes. Name the installed folder after the skill. Ask before replacing a skill that’s already installed. Don’t run anything during installation, and ask before a script runs for the first time.</p>
-<p>Show the person installing the skill every file, plus the author’s handle and DID. A display name can be copied. A matching CID confirms that the bytes match the record. The person still needs to decide whether to trust what the skill asks their agent to do.</p>
+<p>Show the person installing the skill every file, plus the author’s handle and DID. A display name can be copied. Matching CIDs confirm that the files and record haven’t changed. They don’t mean the skill is safe. The person still needs to decide whether to trust what the skill asks their agent to do.</p>
 <h2 id="updates">Review updates</h2>
 <p>Publishing under the same name keeps the address. Preserve <code>createdAt</code> and set <code>updatedAt</code>. Save the installed record’s CID so you can detect changes and ask before applying them. Renaming a skill creates a separate record.</p>
 <p>The lexicon has no version field. Authors can include a version in the <code>metadata</code> section of <code>SKILL.md</code>.</p>

@@ -103,11 +103,12 @@ Check the record before downloading the files. Fetch raw bytes with `com.atproto
 | `name` matches the record key | The lexicon describes this rule but can’t enforce it. |
 | `name` uses only lowercase letters, numbers and single hyphens | It becomes a folder name, and record keys allow other characters. |
 | Total size and number of files are under your limits | The lexicon sets no maximum, and PDS upload limits differ. |
+| The record matches its CID, worked out from the record’s contents | The CID a server reports doesn’t prove the record is unchanged. |
 | Each file matches its CID | This confirms the file is the one the record points to. |
 
 Download into a new temporary folder and move it into place once every check passes. Name the installed folder after the skill. Ask before replacing a skill that’s already installed. Don’t run anything during installation, and ask before a script runs for the first time.
 
-Show the person installing the skill every file, plus the author’s handle and DID. A display name can be copied. A matching CID confirms that the bytes match the record. The person still needs to decide whether to trust what the skill asks their agent to do.
+Show the person installing the skill every file, plus the author’s handle and DID. A display name can be copied. Matching CIDs confirm that the files and record haven’t changed. They don’t mean the skill is safe. The person still needs to decide whether to trust what the skill asks their agent to do.
 
 ## Review updates {#updates}
 
