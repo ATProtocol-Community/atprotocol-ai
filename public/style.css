@@ -15,14 +15,14 @@ header {
     linear-gradient(#91ccff, #cbeaff);
   overflow: hidden;
 }
-nav,
+header nav,
 .hero,
 main,
 footer {
   width: min(1120px, 88%);
   margin: auto;
 }
-nav,
+header nav,
 footer,
 .brand,
 .button,
@@ -31,7 +31,7 @@ section a:not(.button, .more, p a) {
   display: flex;
   align-items: center;
 }
-nav,
+header nav,
 footer {
   gap: 34px;
   padding: 26px 0;
@@ -100,9 +100,13 @@ span {
   font-size: 21px;
   line-height: 1;
 }
-nav .button {
+header nav .button {
   padding: 10px 18px;
   gap: 12px;
+}
+.hero p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .hero {
   position: relative;
@@ -209,22 +213,19 @@ section > p {
   margin: 8px 0;
 }
 @media (max-width: 760px) {
-  nav {
+  header nav {
     gap: 18px;
     flex-wrap: wrap;
     font-size: 15px;
     padding: 18px 0;
   }
-  nav .button {
+  header nav .button {
     font-size: 14px;
     padding: 8px 12px;
   }
   .brand {
     order: -2;
     font-size: 20px;
-  }
-  nav a[href="#docs"] {
-    margin-left: 0;
   }
   .hero {
     padding: 32px 0 15vw;
@@ -276,10 +277,10 @@ section > p {
   }
 }
 @media (max-width: 575px) {
-  nav .button {
+  header nav .button {
     order: -1;
   }
-  nav {
+  header nav {
     display: grid;
     grid-template-columns: 1fr 1fr auto;
     gap: 16px 8px;
@@ -287,10 +288,10 @@ section > p {
   .brand {
     grid-column: span 2;
   }
-  nav a:last-child {
+  header nav a:last-child {
     justify-self: end;
   }
-  nav a:nth-child(3) {
+  header nav a:nth-child(3) {
     grid-column: span 2;
     justify-self: end;
   }
@@ -323,10 +324,90 @@ section > p {
 .guidehead {
   background: #cbeaff;
 }
-.guidehead nav {
+header nav [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.docs {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 64px;
+  width: min(1120px, 88%);
+  margin: auto;
+}
+.docs .guide {
+  width: auto;
+  margin: 0;
+}
+.docsmenu {
+  display: none;
+}
+.docsmenu nav {
+  padding-top: 14px;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 54px 4px;
+}
+.docs > nav p,
+.docsmenu p {
+  margin: 0 0 6px 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.docs > nav ul,
+.docsmenu ul {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+.docs > nav a,
+.docsmenu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.docs > nav [aria-current],
+.docsmenu [aria-current] {
+  background: #e3f2ff;
+  font-weight: bold;
+}
+.pager {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 52px 0 24px;
+  padding-top: 24px;
+  border-top: 1px solid #cdd8e5;
+  font-weight: 600;
+}
+.pager [rel="next"] {
+  margin-left: auto;
+}
+.copy-link {
+  font-size: 15px;
+}
+@media (max-width: 860px) {
+  .docs {
+    display: block;
+  }
+  .sidebar {
+    display: none;
+  }
+  .docsmenu {
+    display: block;
+  }
+  .docs .guide {
+    max-width: none;
+    padding-top: 36px;
+  }
 }
 .guide {
   max-width: 800px;

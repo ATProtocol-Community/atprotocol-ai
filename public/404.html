@@ -7,22 +7,25 @@
     <meta name="robots" content="noindex" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to main content</a>
     <header class="guidehead">
       <nav aria-label="Main">
         <a class="brand" href="/"
           ><img src="/mark.svg" width="36" alt="" />atprotocol.ai</a
         >
+        <a href="/docs/">Docs</a><a href="/#lexicons">Lexicons</a
+        ><a class="button" href="/#join">Join us <span aria-hidden="true">→</span></a>
       </nav>
     </header>
-    <main class="guide">
+    <main class="guide" id="main" tabindex="-1">
       <div class="label">404</div>
       <h1>Page not found</h1>
       <p>There’s nothing at this address.</p>
-      <p><a href="/">Go to the home page</a></p>
+      <p><a href="/">Go to the home page</a> or <a href="/docs/">read the docs</a>.</p>
     </main>
   </body>
 </html>

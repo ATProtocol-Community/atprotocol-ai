@@ -25,8 +25,10 @@ const get = (path, options) =>
   fetch(base + path, { ...options, signal: AbortSignal.timeout(15_000) });
 const body = async (response) => Buffer.from(await response.arrayBuffer());
 
+// The first block in _headers, for /*, covers every address.
 const headers = new Map(
   (await readFile(join(folder, "_headers"), "utf8"))
+    .split("\n\n")[0]
     .split("\n")
     .filter((line) => /^\s+\S+:/.test(line))
     .map((line) => {
@@ -55,6 +57,10 @@ for (const file of files) {
   const found = response.ok || (file === "404.html" && response.status === 404);
   const same = (await body(response)).equals(await readFile(join(folder, file)));
   check(found && same, `/${file} matches (${response.status})`);
+  if (/\.(md|txt)$/.test(file)) {
+    const type = response.headers.get("content-type") ?? "";
+    check(/^text\/(markdown|plain); charset=utf-8$/i.test(type), `/${file} is sent as UTF-8 (${type})`);
+  }
 }
 
 const pages = files.filter((file) => file.endsWith(".html") && file !== "404.html");

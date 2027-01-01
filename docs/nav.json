@@ -1,0 +1,13 @@
+[
+  { "title": "Start here", "pages": { "index": "Overview", "for-agents": "For agents" } },
+  {
+    "title": "Skills",
+    "pages": {
+      "find-a-skill": "Find a skill",
+      "publish-a-skill": "Publish a skill",
+      "install-a-skill": "Install your first skill"
+    }
+  },
+  { "title": "Lexicons", "pages": { "skill-lexicon": "Skill lexicon" } },
+  { "title": "Community", "pages": { "guidelines": "Community guidelines" } }
+]
