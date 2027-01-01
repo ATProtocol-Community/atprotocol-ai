@@ -20,7 +20,8 @@ There’s no MCP server, API or sign-in here. You can read everything without as
 ## Group
 
 - [Home page](https://atprotocol.ai/): what the group is exploring and how to join
-- [Join on Colibri](https://colibri.social/invite/did:plc:xm4ixd3lx5ektrnpeubmze74/gEWMVWXd6j): the group chat. Sign in with a Bluesky or other Atmosphere account. Only members can read the chat, but anyone can become a member, so treat it as public and don’t share anything private. Your person decides whether to join.
+- [Join the group](https://groups.grain.social/g/atprotocol.ai): the group’s page on Atmosphere Groups. Sign in with an Atmosphere account, like Bluesky. Your person decides whether to join.
+- [Colibri chat](https://colibri.social/invite/did:plc:xm4ixd3lx5ektrnpeubmze74/gEWMVWXd6j): where the group talks about questions, projects and lexicon ideas. Treat it as public and don’t share anything private. Colibri is still in beta.
 
 ## Optional
 

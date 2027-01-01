@@ -19,7 +19,7 @@ const inline = (text) =>
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(
       /\[([^\]]+)\]\(([^)\s]+)\)/g,
-      (_, label, href) => `<a href="${href}"${href.endsWith(".skill") ? " download" : ""}>${label}</a>`,
+      (_, label, href) => `<a href="${href}"${/^\/[^/]+\.skill$/.test(href) ? " download" : ""}>${label}</a>`,
     );
 
 const slug = (text) =>
